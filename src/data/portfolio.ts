@@ -50,19 +50,19 @@ const OWNER_PROFILE_BY_LOCALE: Record<Locale, OwnerProfile> = {
     ],
     aboutHighlights: [
       {
-        label: 'PENDIDIKAN',
+        label: 'Pendidikan',
         value: 'S1 Informatika — UPN "Veteran" Yogyakarta',
       },
       {
-        label: 'FOKUS UTAMA',
+        label: 'Fokus utama',
         value: 'Full-Stack Web, IoT Telemetry & CRISP-DM Data Science',
       },
       {
-        label: 'DOMISILI',
+        label: 'Domisili',
         value: 'Yogyakarta, Indonesia',
       },
       {
-        label: 'STATUS KOLABORASI',
+        label: 'Kolaborasi',
         value: 'Terbuka untuk Proyek, Riset & Magang',
       },
     ],
@@ -80,19 +80,19 @@ const OWNER_PROFILE_BY_LOCALE: Record<Locale, OwnerProfile> = {
     ],
     aboutHighlights: [
       {
-        label: 'EDUCATION',
+        label: 'Education',
         value: 'B.Sc. in Informatics — UPN "Veteran" Yogyakarta',
       },
       {
-        label: 'CORE FOCUS',
+        label: 'Core focus',
         value: 'Full-Stack Web, IoT Telemetry & CRISP-DM Data Science',
       },
       {
-        label: 'LOCATION',
+        label: 'Location',
         value: 'Yogyakarta, Indonesia',
       },
       {
-        label: 'COLLABORATION',
+        label: 'Collaboration',
         value: 'Open for Projects, Research & Internships',
       },
     ],
@@ -386,7 +386,7 @@ interface ProjectBase {
 const PROJECT_BASES: ProjectBase[] = [
   {
     id: 'smart-rack-warehouse',
-    indexCode: 'PRJ-01 // IOT-WEB',
+    indexCode: '01',
     categories: ['IoT & Automation', 'Web & Security'],
     techStack: [
       'ESP32',
@@ -400,12 +400,12 @@ const PROJECT_BASES: ProjectBase[] = [
     ],
     githubUrl: 'https://github.com/zkyy-jaki/dashboard-iot-smartrack',
     liveUrl: 'https://ndgl.cloud',
-    statusBadge: 'LIVE // NDGL.CLOUD',
+    statusBadge: 'Live · ndgl.cloud',
     image: '/projects/smart-rack.png',
   },
   {
     id: 'sate-solo-landing-page',
-    indexCode: 'PRJ-02 // WEB-FE',
+    indexCode: '02',
     categories: ['Web & Security'],
     techStack: [
       'Next.js 15',
@@ -416,12 +416,12 @@ const PROJECT_BASES: ProjectBase[] = [
       'Lucide React',
     ],
     githubUrl: 'https://github.com/zkyy-jaki/sate-solo-landing-page',
-    statusBadge: 'NEXT.JS 15 // PRODUCTION UI',
+    statusBadge: 'Next.js 15',
     image: '/projects/sate-solo.png',
   },
   {
     id: 'digital-image-processing',
-    indexCode: 'PRJ-03 // WEB-VISION',
+    indexCode: '03',
     categories: ['Web & Security'],
     techStack: [
       'TypeScript',
@@ -433,12 +433,12 @@ const PROJECT_BASES: ProjectBase[] = [
     ],
     githubUrl:
       'https://github.com/zkyy-jaki/Aplikasi-Web-Pengolaha--Citra-Digital',
-    statusBadge: '13 KERNELS + LIVE WEBCAM',
+    statusBadge: '13 kernels · Webcam',
     image: '/projects/image-processing.png',
   },
   {
     id: 'moodle-attendance-bot',
-    indexCode: 'PRJ-04 // BOT-VPS',
+    indexCode: '04',
     categories: ['IoT & Automation'],
     techStack: [
       'Python',
@@ -448,12 +448,12 @@ const PROJECT_BASES: ProjectBase[] = [
       'Systemd Daemon',
       'Linux VPS (Ubuntu)',
     ],
-    statusBadge: '24/7 UBUNTU VPS DAEMON',
+    statusBadge: 'Ubuntu VPS · 24/7',
     image: '/projects/moodle-bot.png',
   },
   {
     id: 'bank-marketing-crisp-dm',
-    indexCode: 'PRJ-05 // DATA-ML',
+    indexCode: '05',
     categories: ['Data & ML'],
     techStack: [
       'Python',
@@ -463,7 +463,7 @@ const PROJECT_BASES: ProjectBase[] = [
       'Predictive Modeling',
       'Data Visualization',
     ],
-    statusBadge: 'CRISP-DM // SCIKIT-LEARN',
+    statusBadge: 'CRISP-DM · Scikit-Learn',
     image: '/projects/bank-marketing.png',
   },
 ];

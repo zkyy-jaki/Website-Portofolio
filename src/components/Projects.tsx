@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, Layers, Terminal } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Github, Layers } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getPortfolioData } from '../data/portfolio';
 import { UI_TRANSLATIONS } from '../data/translations';
@@ -40,15 +40,15 @@ export function Projects({ activeCategory, onCategoryChange }: ProjectsProps) {
         );
 
   return (
-    <section id="projects" className="py-20 md:py-28 border-b border-line/70">
+    <section id="projects" className="py-16 md:py-24 border-b border-line">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
-            <span className="font-mono text-xs text-volt tracking-wider block">
-              {t.archivePrefix} ({filteredProjects.length} {t.ofWord}{' '}
-              {projects.length} {t.systemsWord})
-            </span>
-            <h2 className="text-3xl md:text-4xl font-semibold text-white">
+            <p className="text-xs font-medium text-muted font-mono tabular-nums">
+              {t.archivePrefix} · {filteredProjects.length} {t.ofWord}{' '}
+              {projects.length} {t.systemsWord}
+            </p>
+            <h2 className="text-3xl font-medium tracking-[-0.02em] text-primary">
               {t.heading}
             </h2>
           </div>
@@ -67,61 +67,71 @@ export function Projects({ activeCategory, onCategoryChange }: ProjectsProps) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onCategoryChange(tab)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm transition-all focus:outline-none focus:ring-2 focus:ring-volt ${
+                  className={`relative overflow-hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm transition-colors duration-150 ease-smooth focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-1 focus:ring-offset-canvas ${
                     isActive
-                      ? 'bg-volt text-ink font-semibold shadow-volt-glow-sm'
-                      : 'bg-surface text-white border border-line hover:border-volt/60'
+                      ? 'text-ink font-medium'
+                      : 'bg-surface text-secondary border border-line hover:text-primary hover:border-line-strong'
                   }`}
                 >
-                  {t.categoryLabels[tab]}
+                  {isActive && (
+                    <motion.span
+                      layoutId="project-tab-pill"
+                      transition={{
+                        type: 'spring',
+                        stiffness: 380,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded-lg bg-accent"
+                    />
+                  )}
+                  <span className="relative z-10">{t.categoryLabels[tab]}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="space-y-14">
+        <div className="space-y-8">
           {filteredProjects.map((project) => {
-            const hasExternalLinks = Boolean(
-              project.liveUrl || project.githubUrl
-            );
+            const hasLiveUrl = Boolean(project.liveUrl);
 
             return (
               <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 16 }}
+                layout
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3 }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-surface/45 border border-line p-5 sm:p-7 hover:border-line/90 transition-colors"
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-surface border border-line hover:border-line-strong transition-colors duration-150 ease-smooth p-6"
               >
                 <div className="lg:col-span-5 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-volt">
+                    <span className="text-xs font-medium text-cool">
                       {project.primaryTag}
                     </span>
-                    <span className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-canvas border border-line text-muted">
+                    <span className="font-mono text-xs px-2.5 py-1 rounded-md bg-deep border border-line text-muted">
                       {project.statusBadge}
                     </span>
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-semibold text-white leading-snug">
+                  <h3 className="text-xl md:text-2xl font-medium text-primary leading-snug tracking-[-0.01em]">
                     {project.title}
                   </h3>
 
-                  <p className="text-sm md:text-base text-muted leading-relaxed">
+                  <p className="text-[15px] text-secondary leading-relaxed">
                     {project.description}
                   </p>
 
-                  <div className="grid grid-cols-2 gap-2 pt-1">
+                  <div className="grid grid-cols-2 gap-3 pt-1">
                     {project.telemetryMetrics.slice(0, 2).map((metric) => (
                       <div
                         key={metric.label}
-                        className="rounded-lg bg-canvas border border-line px-3 py-2"
+                        className="rounded-lg bg-deep border border-line px-3 py-2.5"
                       >
-                        <span className="font-mono text-[10px] text-muted block">
+                        <span className="text-xs text-muted block">
                           {metric.label}
                         </span>
-                        <span className="font-mono text-xs text-white font-medium">
+                        <span className="font-mono text-xs text-primary font-medium mt-0.5 block">
                           {metric.value}
                         </span>
                       </div>
@@ -132,7 +142,7 @@ export function Projects({ activeCategory, onCategoryChange }: ProjectsProps) {
                     {project.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="text-xs font-mono px-2.5 py-1 rounded-full bg-surface border border-line text-muted"
+                        className="text-xs font-mono px-2.5 py-1 rounded-md bg-deep border border-line text-secondary"
                       >
                         {tech}
                       </span>
@@ -145,10 +155,13 @@ export function Projects({ activeCategory, onCategoryChange }: ProjectsProps) {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-volt text-ink font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-md hover:opacity-90 transition-opacity shadow-volt-glow-sm"
+                        className="inline-flex items-center gap-2 bg-accent text-ink hover:bg-accent-hover font-medium text-xs sm:text-sm h-10 px-4 rounded-lg transition-colors duration-150 ease-smooth"
                       >
                         <span>{project.liveLabel ?? t.liveDemoFallback}</span>
-                        <ExternalLink className="w-4 h-4 text-ink" />
+                        <ExternalLink
+                          className="w-4 h-4 text-ink"
+                          strokeWidth={1.75}
+                        />
                       </a>
                     )}
 
@@ -157,9 +170,12 @@ export function Projects({ activeCategory, onCategoryChange }: ProjectsProps) {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-surface text-white border border-line hover:border-volt font-medium text-xs sm:text-sm px-4 py-2.5 rounded-md transition-colors"
+                        className="inline-flex items-center gap-2 bg-elevated text-primary border border-line hover:border-line-strong font-medium text-xs sm:text-sm h-10 px-4 rounded-lg transition-colors duration-150 ease-smooth"
                       >
-                        <Github className="w-4 h-4 text-volt" />
+                        <Github
+                          className="w-4 h-4 text-secondary"
+                          strokeWidth={1.5}
+                        />
                         <span>{t.githubRepo}</span>
                       </a>
                     )}
@@ -167,43 +183,42 @@ export function Projects({ activeCategory, onCategoryChange }: ProjectsProps) {
                     <button
                       type="button"
                       onClick={() => setSelectedProjectId(project.id)}
-                      className={`inline-flex items-center gap-2 font-medium text-xs sm:text-sm px-4 py-2.5 rounded-md transition-colors ${
-                        hasExternalLinks
-                          ? 'bg-canvas text-muted hover:text-white border border-line hover:border-volt'
-                          : 'bg-volt text-ink font-semibold hover:opacity-90'
+                      className={`inline-flex items-center gap-2 font-medium text-xs sm:text-sm h-10 px-4 rounded-lg transition-colors duration-150 ease-smooth focus:outline-none focus:ring-1 focus:ring-accent ${
+                        hasLiveUrl
+                          ? 'bg-elevated text-primary border border-line hover:border-line-strong'
+                          : 'bg-primary text-ink hover:bg-white/90'
                       }`}
                     >
-                      <Layers className="w-4 h-4" />
+                      <Layers className="w-4 h-4" strokeWidth={1.5} />
                       <span>{t.architectureSpec}</span>
                     </button>
                   </div>
                 </div>
 
                 <div className="lg:col-span-7">
-                  <ProjectTelemetryPreview
-                    project={project}
-                    onInspect={(item) => setSelectedProjectId(item.id)}
-                  />
+                  <ProjectTelemetryPreview project={project} />
                 </div>
               </motion.article>
             );
           })}
         </div>
 
-        <div className="rounded-xl bg-surface border border-line p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs font-mono text-muted">
-          <div className="flex items-center gap-2">
-            <Terminal className="w-4 h-4 text-volt shrink-0" />
-            <span>
-              {t.footerSummaryPrefix} {projects.length} {t.footerSummarySuffix}
-            </span>
-          </div>
+        <div className="rounded-xl bg-surface border border-line px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-secondary">
+          <span>
+            {t.footerSummaryPrefix}{' '}
+            <span className="font-mono tabular-nums text-primary">
+              {projects.length}
+            </span>{' '}
+            {t.footerSummarySuffix}
+          </span>
           <a
             href={ownerProfile.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-volt hover:underline shrink-0"
+            className="inline-flex items-center gap-1.5 text-primary hover:text-accent font-medium transition-colors duration-150 ease-smooth shrink-0"
           >
-            {t.viewAllRepos}
+            <span>{t.viewAllRepos}</span>
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
           </a>
         </div>
       </div>

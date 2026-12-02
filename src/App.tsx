@@ -14,7 +14,7 @@ export function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-canvas text-white selection:bg-volt selection:text-ink">
+      <div className="min-h-screen bg-canvas text-primary selection:bg-accent selection:text-canvas">
         <Navbar />
         <main>
           <Hero />

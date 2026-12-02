@@ -20,7 +20,6 @@ export interface UiTranslations {
   about: {
     sectionLabel: string;
     heading: string;
-    photoBadge: string;
     photoAlt: string;
     photoFallback: string;
     highlightsHeading: string;
@@ -28,23 +27,24 @@ export interface UiTranslations {
     ctaCv: string;
   };
   hero: {
-    greeting: string;
-    introPrefix: string;
+    headline: string;
     exploreProjects: string;
-    connectPrompt: string;
+    githubButton: string;
     githubLabelPrefix: string;
     linkedinLabelPrefix: string;
     emailLabelPrefix: string;
   };
-  stackedCard: {
-    featuredSys: string;
-    degree: string;
-    callMe: string;
-    githubCopied: string;
-    endorseAria: string;
-    removeEndorseAria: string;
-    jumpContactAria: string;
-    copyGithubAria: string;
+  telemetryPanel: {
+    title: string;
+    liveLabel: string;
+    openLiveAria: string;
+    rowsHeading: string;
+    rowA: string;
+    rowB: string;
+    rowC: string;
+    statusOptimal: string;
+    statusMedium: string;
+    statusLow: string;
   };
   services: {
     coreCapabilities: string;
@@ -64,7 +64,6 @@ export interface UiTranslations {
     liveDemoFallback: string;
     githubRepo: string;
     architectureSpec: string;
-    inspectSpec: string;
     inspectAriaPrefix: string;
     openLiveAriaPrefix: string;
     footerSummaryPrefix: string;
@@ -78,13 +77,14 @@ export interface UiTranslations {
     verifiedStackHeading: string;
     liveDemoFallback: string;
     githubRepo: string;
-    escToClose: string;
+    escHint: string;
   };
   contact: {
     terminalLabel: string;
     heading: string;
     subtitle: string;
     copyEmailAriaPrefix: string;
+    copiedLabel: string;
     nameLabel: string;
     namePlaceholder: string;
     emailLabel: string;
@@ -134,46 +134,47 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       switcherAria: 'Pilih bahasa',
     },
     about: {
-      sectionLabel: '// PROFIL & LATAR BELAKANG',
+      sectionLabel: 'Profil',
       heading: 'Tentang Saya',
-      photoBadge: 'ID // TERVERIFIKASI',
       photoAlt: 'Pas foto Zaky Mubarok Aljauhari',
       photoFallback: 'Foto tidak tersedia',
-      highlightsHeading: '// RINGKASAN PROFIL',
+      highlightsHeading: 'Ringkasan profil',
       ctaContact: 'Diskusi Kolaborasi',
       ctaCv: 'Unduh CV Lengkap',
     },
     hero: {
-      greeting: 'Halo,',
-      introPrefix: 'Saya',
-      exploreProjects: 'Jelajahi Proyek Unggulan',
-      connectPrompt: 'Mari terhubung dengan saya di:',
+      headline:
+        'Membangun aplikasi web, sistem IoT, dan analisis data end-to-end',
+      exploreProjects: 'Jelajahi Proyek',
+      githubButton: 'GitHub',
       githubLabelPrefix: 'Profil GitHub',
       linkedinLabelPrefix: 'Profil LinkedIn',
       emailLabelPrefix: 'Email',
     },
-    stackedCard: {
-      featuredSys: 'SISTEM UNGGULAN',
-      degree: 'S1 Informatika UPNVY',
-      callMe: 'Panggil saya Zaky!',
-      githubCopied: 'URL GitHub Disalin!',
-      endorseAria: 'Berikan dukungan profil telemetri',
-      removeEndorseAria: 'Hapus dukungan profil telemetri',
-      jumpContactAria: 'Buka formulir kontak',
-      copyGithubAria: 'Salin tautan profil GitHub',
+    telemetryPanel: {
+      title: 'Smart Rack Telemetry',
+      liveLabel: 'Live',
+      openLiveAria: 'Buka dashboard live Smart Rack di ndgl.cloud',
+      rowsHeading: 'Kapasitas rak · 6 sensor ultrasonik',
+      rowA: 'Row A',
+      rowB: 'Row B',
+      rowC: 'Row C',
+      statusOptimal: 'Optimal',
+      statusMedium: 'Sedang',
+      statusLow: 'Rendah',
     },
     services: {
-      coreCapabilities: '// KAPABILITAS UTAMA',
-      verifiedBuilds: 'PROYEK TERVERIFIKASI',
+      coreCapabilities: 'Kapabilitas utama',
+      verifiedBuilds: 'proyek terverifikasi',
       serviceHeading: 'Layanan',
       toolsHeading: 'Alat & Tech Stack',
-      domainsLabel: 'DOMAIN',
+      domainsLabel: 'domain',
       filterByAriaPrefix: 'Filter proyek berdasarkan',
     },
     projects: {
-      archivePrefix: '// ARSIP TELEMETRI',
-      ofWord: 'DARI',
-      systemsWord: 'SISTEM',
+      archivePrefix: 'Proyek terpilih',
+      ofWord: 'dari',
+      systemsWord: 'sistem',
       heading: 'Proyek',
       filterAria: 'Filter proyek berdasarkan kategori keahlian',
       categoryLabels: {
@@ -185,39 +186,39 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       liveDemoFallback: 'Demo Langsung',
       githubRepo: 'Repositori GitHub',
       architectureSpec: 'Spesifikasi Arsitektur',
-      inspectSpec: 'Lihat Spesifikasi',
       inspectAriaPrefix: 'Lihat spesifikasi arsitektur teknis untuk',
       openLiveAriaPrefix: 'Buka aplikasi langsung untuk',
       footerSummaryPrefix: 'Seluruh',
       footerSummarySuffix:
         'sistem di atas merupakan proyek nyata yang telah teruji di bidang IoT, Full-Stack Web, Computer Vision, Cloud Bot & CRISP-DM.',
-      viewAllRepos: 'Lihat Semua Repositori →',
+      viewAllRepos: 'Lihat Semua Repositori',
     },
     modal: {
-      headerSuffix: '// SPESIFIKASI ARSITEKTUR',
+      headerSuffix: 'Spesifikasi arsitektur',
       closeAria: 'Tutup modal spesifikasi arsitektur',
-      highlightsHeading: '// Arsitektur Teknis & Poin Utama',
-      verifiedStackHeading: '// Stack Terverifikasi',
+      highlightsHeading: 'Arsitektur teknis & poin utama',
+      verifiedStackHeading: 'Tech stack',
       liveDemoFallback: 'Demo Langsung',
       githubRepo: 'Repositori GitHub',
-      escToClose: '[ESC untuk tutup]',
+      escHint: 'untuk tutup',
     },
     contact: {
-      terminalLabel: '// TERMINAL KOMUNIKASI LANGSUNG',
+      terminalLabel: 'Kontak langsung',
       heading: 'Hubungi Saya',
       subtitle:
         'Tertarik berkolaborasi dalam proyek aplikasi Full-Stack Web, sistem telemetri IoT, atau Analisis Data? Kirim pesan di bawah ini atau hubungi langsung melalui email.',
       copyEmailAriaPrefix: 'Salin alamat email',
+      copiedLabel: 'Disalin',
       nameLabel: 'Nama',
-      namePlaceholder: 'Nama Anda',
+      namePlaceholder: 'Nama',
       emailLabel: 'Email',
-      emailPlaceholder: 'alamat@email.com',
+      emailPlaceholder: 'nama@email.com',
       messageLabel: 'Pesan',
-      messagePlaceholder: 'Tulis pesan Anda di sini...',
+      messagePlaceholder: 'Tulis pesan Anda',
       sendButton: 'Kirim Pesan',
       submittingButton: 'Membuka Email...',
       successMessage:
-        'Aplikasi email dibuka dengan pesan Anda! Jika belum terbuka, klik:',
+        'Aplikasi email dibuka dengan pesan Anda. Jika belum terbuka, klik:',
       openMail: 'Buka Email',
       errors: {
         nameRequired: 'Nama wajib diisi.',
@@ -232,11 +233,11 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       affiliationShort: 'UPN "Veteran" Yogyakarta · S1 Informatika',
     },
     sateSoloPreview: {
-      heritageBadge: 'WARISAN KULINER JAWA',
+      heritageBadge: 'Kuliner Jawa',
       headline: 'Warung Sate Solo — Kuliner Tradisional & UX Web Modern',
       orderCta: 'Pesan via WhatsApp',
       mapsOutlet: 'Lokasi Google Maps',
-      conversionReady: 'SIAP KONVERSI CTA',
+      conversionReady: 'Siap konversi CTA',
     },
   },
   en: {
@@ -256,46 +257,47 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       switcherAria: 'Select language',
     },
     about: {
-      sectionLabel: '// PROFILE & BACKGROUND',
+      sectionLabel: 'Profile',
       heading: 'About Me',
-      photoBadge: 'ID // VERIFIED',
       photoAlt: 'Portrait photo of Zaky Mubarok Aljauhari',
       photoFallback: 'Photo unavailable',
-      highlightsHeading: '// PROFILE SNAPSHOT',
+      highlightsHeading: 'Profile summary',
       ctaContact: 'Start Collaboration',
       ctaCv: 'Download Full CV',
     },
     hero: {
-      greeting: 'Hello there,',
-      introPrefix: 'My name is',
-      exploreProjects: 'Explore Featured Projects',
-      connectPrompt: "Let's connect with me at:",
+      headline:
+        'Building full-stack web apps, IoT systems, and predictive data pipelines',
+      exploreProjects: 'Explore Projects',
+      githubButton: 'GitHub',
       githubLabelPrefix: 'GitHub Profile',
       linkedinLabelPrefix: 'LinkedIn Profile',
       emailLabelPrefix: 'Email',
     },
-    stackedCard: {
-      featuredSys: 'FEATURED SYS',
-      degree: 'Undergraduate Informatics UPNVY',
-      callMe: 'You can call me Zaky!',
-      githubCopied: 'GitHub URL Copied!',
-      endorseAria: 'Endorse telemetry profile',
-      removeEndorseAria: 'Remove telemetry endorsement',
-      jumpContactAria: 'Jump to contact form',
-      copyGithubAria: 'Copy GitHub profile link',
+    telemetryPanel: {
+      title: 'Smart Rack Telemetry',
+      liveLabel: 'Live',
+      openLiveAria: 'Open live Smart Rack dashboard at ndgl.cloud',
+      rowsHeading: 'Rack capacity · 6 ultrasonic sensors',
+      rowA: 'Row A',
+      rowB: 'Row B',
+      rowC: 'Row C',
+      statusOptimal: 'Optimal',
+      statusMedium: 'Medium',
+      statusLow: 'Low',
     },
     services: {
-      coreCapabilities: '// CORE CAPABILITIES',
-      verifiedBuilds: 'VERIFIED BUILDS',
+      coreCapabilities: 'Core capabilities',
+      verifiedBuilds: 'verified builds',
       serviceHeading: 'Service',
       toolsHeading: 'Tools & Tech Stack',
-      domainsLabel: 'DOMAINS',
+      domainsLabel: 'domains',
       filterByAriaPrefix: 'Filter projects by',
     },
     projects: {
-      archivePrefix: '// TELEMETRY ARCHIVE',
-      ofWord: 'OF',
-      systemsWord: 'SYSTEMS',
+      archivePrefix: 'Selected projects',
+      ofWord: 'of',
+      systemsWord: 'systems',
       heading: 'Projects',
       filterAria: 'Filter projects by engineering category',
       categoryLabels: {
@@ -307,39 +309,39 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       liveDemoFallback: 'Live Demo',
       githubRepo: 'GitHub Repo',
       architectureSpec: 'Architecture Spec',
-      inspectSpec: 'Inspect Spec',
       inspectAriaPrefix: 'Inspect technical architecture for',
       openLiveAriaPrefix: 'Open live deployment for',
       footerSummaryPrefix: 'All',
       footerSummarySuffix:
         'systems above represent verified engineering builds across IoT, Full-Stack Web, Computer Vision, Cloud Bots & CRISP-DM.',
-      viewAllRepos: 'View All Repositories →',
+      viewAllRepos: 'View All Repositories',
     },
     modal: {
-      headerSuffix: '// ARCHITECTURE SPEC',
+      headerSuffix: 'Architecture spec',
       closeAria: 'Close architecture modal',
-      highlightsHeading: '// Engineering Architecture & Highlights',
-      verifiedStackHeading: '// Verified Stack',
+      highlightsHeading: 'Technical architecture & highlights',
+      verifiedStackHeading: 'Tech stack',
       liveDemoFallback: 'Live Demo',
       githubRepo: 'GitHub Repository',
-      escToClose: '[ESC to close]',
+      escHint: 'to close',
     },
     contact: {
-      terminalLabel: '// DIRECT COMMUNICATION TERMINAL',
+      terminalLabel: 'Direct contact',
       heading: 'Get in touch',
       subtitle:
         'Interested in collaborating on Full-Stack Web applications, IoT telemetry systems, or Data Analysis projects? Send a message below or reach out directly via email.',
       copyEmailAriaPrefix: 'Copy email address',
+      copiedLabel: 'Copied',
       nameLabel: 'Name',
       namePlaceholder: 'Name',
       emailLabel: 'Email',
-      emailPlaceholder: 'Email',
+      emailPlaceholder: 'name@email.com',
       messageLabel: 'Message',
-      messagePlaceholder: 'Message',
+      messagePlaceholder: 'Write your message',
       sendButton: 'Send Message',
       submittingButton: 'Opening Mail...',
       successMessage:
-        'Mail client opened with your message! If it did not open, click:',
+        'Mail client opened with your message. If it did not open, click:',
       openMail: 'Open Mail',
       errors: {
         nameRequired: 'Name is required.',
@@ -354,11 +356,11 @@ export const UI_TRANSLATIONS: Record<Locale, UiTranslations> = {
       affiliationShort: 'UPN "Veteran" Yogyakarta · Undergraduate Informatics',
     },
     sateSoloPreview: {
-      heritageBadge: 'AUTHENTIC JAVANESE HERITAGE',
+      heritageBadge: 'Javanese culinary',
       headline: 'Warung Sate Solo — Traditional Culinary & Modern Web UX',
-      orderCta: 'Order via WhatsApp CTA',
+      orderCta: 'Order via WhatsApp',
       mapsOutlet: 'Google Maps Outlet',
-      conversionReady: 'CTA CONVERSION READY',
+      conversionReady: 'CTA conversion ready',
     },
   },
 };

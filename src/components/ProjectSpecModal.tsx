@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { CheckCircle2, ExternalLink, Github, Terminal, X } from 'lucide-react';
+import { ExternalLink, Github, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { UI_TRANSLATIONS } from '../data/translations';
 import type { ProjectItem } from '../types/portfolio';
@@ -31,88 +31,88 @@ export function ProjectSpecModal({ project, onClose }: ProjectSpecModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-2xl rounded-2xl bg-surface border border-volt/60 shadow-2xl overflow-hidden text-white"
+        className="relative w-full max-w-2xl rounded-2xl bg-surface border border-line-strong overflow-hidden text-primary"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 bg-canvas border-b border-line flex items-center justify-between">
-          <div className="flex items-center gap-2 font-mono text-xs text-volt">
-            <Terminal className="w-4 h-4" />
-            <span>
-              {project.indexCode} {t.headerSuffix}
-            </span>
+        <div className="px-6 py-4 bg-deep border-b border-line flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-xs font-mono text-secondary">
+            <span className="tabular-nums text-muted">{project.indexCode}</span>
+            <span className="text-line-strong">·</span>
+            <span>{t.headerSuffix}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label={t.closeAria}
-            className="p-1.5 rounded-lg bg-surface border border-line hover:border-volt text-muted hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-surface border border-line hover:border-line-strong text-muted hover:text-primary transition-colors duration-150 ease-smooth focus:outline-none focus:ring-1 focus:ring-accent"
           >
-            <X className="w-4 h-4" />
+            <X className="w-4 h-4" strokeWidth={1.5} />
           </button>
         </div>
 
         <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
-          <div>
-            <span className="font-mono text-xs text-volt">
+          <div className="space-y-2">
+            <p className="text-xs font-medium text-muted">
               {project.primaryTag}
-            </span>
+            </p>
             <h3
               id="modal-project-title"
-              className="text-2xl font-bold text-white mt-1"
+              className="text-2xl font-medium tracking-[-0.02em] text-primary"
             >
               {project.title}
             </h3>
-            <p className="text-sm text-muted mt-2 leading-relaxed">
+            <p className="text-[15px] text-secondary leading-relaxed">
               {project.description}
             </p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {project.telemetryMetrics.map((metric) => (
               <div
                 key={metric.label}
-                className="rounded-lg bg-canvas border border-line p-3"
+                className="rounded-lg bg-deep border border-line p-3"
               >
-                <span className="font-mono text-[10px] text-muted uppercase block">
-                  {metric.label}
-                </span>
-                <span className="font-mono text-xs font-semibold text-white mt-1 block">
+                <span className="text-xs text-muted block">{metric.label}</span>
+                <span className="font-mono text-xs font-medium text-primary mt-1 block">
                   {metric.value}
                 </span>
               </div>
             ))}
           </div>
 
-          <div className="space-y-2.5">
-            <h4 className="font-mono text-xs text-volt uppercase tracking-wider">
+          <div className="space-y-3">
+            <h4 className="text-xs font-medium text-muted">
               {t.highlightsHeading}
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5">
               {project.highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-xs sm:text-sm text-muted"
+                  className="flex items-start gap-3 text-sm text-secondary leading-relaxed"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-volt shrink-0 mt-0.5" />
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-muted mt-2 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="space-y-2">
-            <h4 className="font-mono text-xs text-muted uppercase tracking-wider">
+          <div className="space-y-2.5">
+            <h4 className="text-xs font-medium text-muted">
               {t.verifiedStackHeading}
             </h4>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="text-xs font-mono px-2.5 py-1 rounded-full bg-canvas border border-line text-white"
+                  className="text-xs font-mono px-2.5 py-1 rounded-md bg-deep border border-line text-secondary"
                 >
                   {tech}
                 </span>
@@ -121,17 +121,20 @@ export function ProjectSpecModal({ project, onClose }: ProjectSpecModalProps) {
           </div>
         </div>
 
-        <div className="px-6 py-4 bg-canvas border-t border-line flex flex-wrap items-center justify-between gap-3">
+        <div className="px-6 py-4 bg-deep border-t border-line flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-volt text-ink font-semibold text-xs sm:text-sm px-4 py-2 rounded-md hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-2 bg-primary text-ink hover:bg-white/90 font-medium text-xs sm:text-sm h-9 px-4 rounded-lg transition-colors duration-150 ease-smooth"
               >
                 <span>{project.liveLabel ?? t.liveDemoFallback}</span>
-                <ExternalLink className="w-4 h-4 text-ink" />
+                <ExternalLink
+                  className="w-4 h-4 text-ink"
+                  strokeWidth={1.5}
+                />
               </a>
             )}
             {project.githubUrl && (
@@ -139,9 +142,12 @@ export function ProjectSpecModal({ project, onClose }: ProjectSpecModalProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-surface text-white border border-line hover:border-volt font-medium text-xs sm:text-sm px-4 py-2 rounded-md transition-colors"
+                className="inline-flex items-center gap-2 bg-elevated text-primary border border-line hover:border-line-strong font-medium text-xs sm:text-sm h-9 px-4 rounded-lg transition-colors duration-150 ease-smooth"
               >
-                <Github className="w-4 h-4 text-volt" />
+                <Github
+                  className="w-4 h-4 text-secondary"
+                  strokeWidth={1.5}
+                />
                 <span>{t.githubRepo}</span>
               </a>
             )}
@@ -150,9 +156,12 @@ export function ProjectSpecModal({ project, onClose }: ProjectSpecModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="text-xs font-mono text-muted hover:text-white px-3 py-1.5"
+            className="inline-flex items-center gap-2 text-xs text-muted hover:text-primary transition-colors duration-150 ease-smooth"
           >
-            {t.escToClose}
+            <kbd className="px-1.5 py-0.5 rounded bg-elevated border border-line text-xs font-mono text-secondary">
+              Esc
+            </kbd>
+            <span>{t.escHint}</span>
           </button>
         </div>
       </div>

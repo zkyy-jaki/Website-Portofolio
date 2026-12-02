@@ -1,21 +1,39 @@
-import { motion } from 'framer-motion';
-import {
-  ArrowUpRight,
-  Github,
-  GraduationCap,
-  Linkedin,
-  Mail,
-  TerminalSquare,
-} from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { OWNER_PROFILE, getPortfolioData } from '../data/portfolio';
 import { useLanguage } from '../context/LanguageContext';
 import { UI_TRANSLATIONS } from '../data/translations';
-import { StackedPhotoCard } from './StackedPhotoCard';
+import { ArchitectureStack3D } from './ArchitectureStack3D';
+import { MagneticButton } from './MagneticButton';
+
+const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   const { locale } = useLanguage();
   const { ownerProfile } = getPortfolioData(locale);
   const t = UI_TRANSLATIONS[locale].hero;
+  const shouldReduceMotion = useReducedMotion();
+
+  const containerVariants = {
+    hidden: { opacity: shouldReduceMotion ? 1 : 0 },
+    visible: {
+      opacity: 1,
+      transition: shouldReduceMotion
+        ? { duration: 0 }
+        : { staggerChildren: 0.06, delayChildren: 0.04 },
+    },
+  };
+
+  const itemVariants = {
+    hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: shouldReduceMotion
+        ? { duration: 0 }
+        : { duration: 0.42, ease: REVEAL_EASE },
+    },
+  };
 
   const socialLinks = [
     {
@@ -41,68 +59,85 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-10 pb-20 md:pt-16 md:pb-28 overflow-hidden border-b border-line/70"
+      className="relative overflow-hidden bg-[#0b0e14] py-16 md:py-24 border-b border-line"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage: 'radial-gradient(circle, #f1f3f5 1px, transparent 1px)',
+          backgroundSize: '32px 32px',
+          opacity: 0.035,
+          maskImage: 'radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%)',
+          WebkitMaskImage:
+            'radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 100%)',
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
             className="lg:col-span-7 space-y-6"
           >
-            <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-line text-xs font-mono text-muted">
-              <GraduationCap className="w-4 h-4 text-volt" />
-              <span>{ownerProfile.affiliation}</span>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-xl md:text-2xl font-medium text-white">
-                {t.greeting}
+            <motion.div
+              variants={itemVariants}
+              className="border-l-2 border-cool pl-3.5 space-y-0.5"
+            >
+              <p className="text-[14px] text-primary font-medium leading-snug">
+                {ownerProfile.name}
               </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight text-white">
-                {t.introPrefix}{' '}
-                <span className="text-volt underline decoration-volt decoration-2 underline-offset-8">
-                  {ownerProfile.name}.
-                </span>
-              </h1>
-            </div>
+              <p className="text-[13px] text-secondary leading-relaxed">
+                {ownerProfile.affiliation}
+              </p>
+            </motion.div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-volt text-ink font-mono text-xs font-semibold">
-                <TerminalSquare className="w-3.5 h-3.5 text-ink" />
-                {ownerProfile.role}
-              </span>
-            </div>
+            <motion.h1
+              variants={itemVariants}
+              className="text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] tracking-[-0.03em] font-medium text-primary"
+            >
+              {t.headline}
+            </motion.h1>
 
-            <p className="text-sm md:text-base text-muted leading-relaxed max-w-2xl">
+            <motion.p
+              variants={itemVariants}
+              className="text-[15px] text-secondary leading-relaxed max-w-xl"
+            >
               {ownerProfile.bio}
-            </p>
+            </motion.p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 bg-volt text-ink font-semibold text-sm px-5 py-3 rounded-md hover:opacity-90 transition-opacity shadow-volt-glow-sm"
-              >
-                <span>{t.exploreProjects}</span>
-                <ArrowUpRight className="w-4 h-4 text-ink" />
-              </a>
-              <a
-                href={ownerProfile.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-surface text-white border border-line hover:border-volt font-medium text-sm px-5 py-3 rounded-md transition-colors"
-              >
-                <Github className="w-4 h-4 text-volt" />
-                <span>github.com/zkyy-jaki</span>
-              </a>
-            </div>
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap items-center gap-3 pt-2"
+            >
+              <MagneticButton strength={6}>
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 bg-accent text-ink hover:bg-accent-hover h-11 px-5 rounded-lg text-sm font-medium transition-colors duration-150 ease-smooth focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-canvas"
+                >
+                  <span>{t.exploreProjects}</span>
+                  <ArrowUpRight className="w-4 h-4 text-ink" strokeWidth={1.75} />
+                </a>
+              </MagneticButton>
+              <MagneticButton strength={4}>
+                <a
+                  href={ownerProfile.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-elevated border border-line hover:border-cool/50 text-primary h-11 px-5 rounded-lg text-sm font-medium transition-colors duration-150 ease-smooth focus:outline-none focus:ring-2 focus:ring-cool focus:ring-offset-2 focus:ring-offset-canvas"
+                >
+                  <Github className="w-4 h-4 text-cool" strokeWidth={1.5} />
+                  <span>{t.githubButton}</span>
+                </a>
+              </MagneticButton>
+            </motion.div>
 
-            <div className="pt-4 space-y-3">
-              <p className="text-xs md:text-sm text-muted font-medium">
-                {t.connectPrompt}
-              </p>
-              <div className="flex items-center gap-3">
+            <motion.div
+              variants={itemVariants}
+              className="flex flex-wrap items-center gap-4 pt-4 border-t border-line"
+            >
+              <div className="flex items-center gap-4">
                 {socialLinks.map(({ href, label, Icon, external }) => (
                   <a
                     key={label}
@@ -110,20 +145,23 @@ export function Hero() {
                     target={external ? '_blank' : undefined}
                     rel={external ? 'noopener noreferrer' : undefined}
                     aria-label={label}
-                    className="w-10 h-10 rounded-full bg-surface border border-line hover:border-volt hover:text-volt text-white flex items-center justify-center transition-all"
+                    className="text-muted hover:text-accent transition-colors duration-150 ease-smooth focus:outline-none focus:ring-1 focus:ring-accent rounded"
                   >
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-4 h-4" strokeWidth={1.5} />
                   </a>
                 ))}
-                <span className="hidden sm:inline-block pl-2 font-mono text-xs text-muted">
-                  {ownerProfile.email}
-                </span>
               </div>
-            </div>
+              <span className="text-line-strong" aria-hidden="true">
+                |
+              </span>
+              <span className="font-mono text-[13px] text-muted">
+                {ownerProfile.email}
+              </span>
+            </motion.div>
           </motion.div>
 
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <StackedPhotoCard />
+          <div className="lg:col-span-5">
+            <ArchitectureStack3D />
           </div>
         </div>
       </div>

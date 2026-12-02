@@ -4,22 +4,15 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #0b090c;
-  color: #ffffff;
+  background-color: #0e1116;
+  color: #f1f3f5;
 }
 
 body {
-  background-color: #0b090c;
-  color: #ffffff;
-  font-family: 'Poppins', sans-serif;
+  background-color: #0e1116;
+  color: #f1f3f5;
+  font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
-}
-
-.bg-telemetry-grid {
-  background-size: 36px 36px;
-  background-image:
-    linear-gradient(to right, rgba(38, 35, 43, 0.32) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(38, 35, 43, 0.32) 1px, transparent 1px);
 }
 
 ::-webkit-scrollbar {
@@ -28,14 +21,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b090c;
+  background: #0e1116;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #26232b;
+  background: #263040;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f1ff26;
+  background: #36445a;
 }

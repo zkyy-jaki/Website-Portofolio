@@ -1,12 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import {
-  AlertCircle,
-  Check,
-  CheckCircle2,
-  Copy,
-  Mail,
-  Send,
-} from 'lucide-react';
+import { AlertCircle, Check, Copy, Mail, Send } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getPortfolioData } from '../data/portfolio';
 import { UI_TRANSLATIONS, type UiTranslations } from '../data/translations';
@@ -82,16 +75,19 @@ interface FormFieldProps {
 function FormField({ id, label, error, children }: FormFieldProps) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-mono text-muted mb-1.5">
+      <label
+        htmlFor={id}
+        className="block text-xs font-medium text-secondary mb-1.5"
+      >
         {label}
       </label>
       {children}
       {error && (
         <p
           role="alert"
-          className="mt-1.5 flex items-center gap-1.5 text-xs text-red-400 font-mono"
+          className="mt-1.5 flex items-center gap-1.5 text-xs text-negative"
         >
-          <AlertCircle className="w-3.5 h-3.5" />
+          <AlertCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
           <span>{error}</span>
         </p>
       )}
@@ -100,7 +96,7 @@ function FormField({ id, label, error, children }: FormFieldProps) {
 }
 
 const INPUT_CLASS =
-  'w-full rounded-lg bg-canvas border border-line focus:border-volt px-4 py-3 text-sm text-white placeholder-muted/50 focus:outline-none transition-colors';
+  'w-full rounded-lg bg-deep border border-line focus:border-line-strong focus:ring-1 focus:ring-accent px-4 py-3 text-sm text-primary placeholder:text-muted focus:outline-none transition-colors duration-150 ease-smooth';
 
 export function Contact() {
   const { locale } = useLanguage();
@@ -145,31 +141,36 @@ export function Contact() {
   const mailtoHref = buildMailtoHref(ownerProfile.email, lastPayload);
 
   return (
-    <section id="contact" className="py-20 md:py-28">
+    <section id="contact" className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-[600px] mx-auto space-y-8">
           <div className="text-center space-y-3">
-            <span className="font-mono text-xs text-volt tracking-wider">
+            <p className="text-xs font-mono font-medium text-cool">
               {t.terminalLabel}
-            </span>
-            <h2 className="text-3xl md:text-4xl font-semibold text-white">
+            </p>
+            <h2 className="text-3xl font-medium tracking-[-0.02em] text-primary">
               {t.heading}
             </h2>
-            <p className="text-sm md:text-base text-muted">{t.subtitle}</p>
+            <p className="text-[15px] text-secondary leading-relaxed">
+              {t.subtitle}
+            </p>
 
             <div className="pt-2 flex justify-center">
               <button
                 type="button"
                 onClick={() => copy(ownerProfile.email)}
                 aria-label={`${t.copyEmailAriaPrefix} ${ownerProfile.email}`}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-line hover:border-volt text-xs font-mono text-muted hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-surface border border-line hover:border-line-strong text-xs font-mono text-secondary hover:text-primary transition-colors duration-150 ease-smooth focus:outline-none focus:ring-1 focus:ring-accent"
               >
-                <Mail className="w-3.5 h-3.5 text-volt" />
+                <Mail className="w-4 h-4 text-muted" strokeWidth={1.5} />
                 <span>{ownerProfile.email}</span>
                 {copied ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check
+                    className="w-4 h-4 text-cool"
+                    strokeWidth={1.5}
+                  />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-4 h-4 text-muted" strokeWidth={1.5} />
                 )}
               </button>
             </div>
@@ -178,7 +179,7 @@ export function Contact() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="space-y-4 rounded-2xl bg-surface/60 border border-line p-6 sm:p-8 shadow-xl"
+            className="space-y-4 rounded-2xl bg-surface border border-line p-6 sm:p-8"
           >
             <FormField id="contact-name" label={t.nameLabel} error={errors.name}>
               <input
@@ -226,24 +227,27 @@ export function Contact() {
 
             <button
               type="submit"
-              className="w-full bg-volt text-ink font-semibold py-3.5 rounded-md hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-volt-glow-sm"
+              className="w-full bg-accent text-ink hover:bg-accent-hover font-medium text-sm h-11 rounded-lg transition-colors duration-150 ease-smooth flex items-center justify-center gap-2 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-surface"
             >
-              <Send className="w-4 h-4 text-ink" />
+              <Send className="w-4 h-4 text-ink" strokeWidth={1.75} />
               <span>{t.sendButton}</span>
             </button>
 
             {status === 'success' && (
               <div
                 role="status"
-                className="mt-3 rounded-lg bg-emerald-500/10 border border-emerald-500/40 p-3.5 flex items-center justify-between text-xs font-mono text-emerald-300"
+                className="mt-3 rounded-lg bg-deep border border-positive/40 px-4 py-3 flex items-center justify-between gap-3 text-xs text-secondary"
               >
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Check
+                    className="w-4 h-4 text-positive shrink-0"
+                    strokeWidth={1.5}
+                  />
                   <span>{t.successMessage}</span>
                 </div>
                 <a
                   href={mailtoHref}
-                  className="underline text-volt ml-2 shrink-0"
+                  className="underline text-primary hover:text-accent transition-colors duration-150 ease-smooth shrink-0"
                 >
                   {t.openMail}
                 </a>

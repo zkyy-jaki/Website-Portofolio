@@ -1,92 +1,90 @@
-import { Cpu, Radio } from 'lucide-react';
+import { Cpu } from 'lucide-react';
 
 const RACK_ROWS = [
   {
-    row: 'ROW-A',
-    us1: '12 cm',
-    us2: '14 cm',
+    row: 'Row A',
+    distance: '12 cm',
     fill: '82%',
-    led: 'bg-emerald-400',
-    status: 'OPTIMAL',
+    barClass: 'bg-primary/80',
+    status: 'Optimal',
   },
   {
-    row: 'ROW-B',
-    us1: '29 cm',
-    us2: '31 cm',
+    row: 'Row B',
+    distance: '29 cm',
     fill: '54%',
-    led: 'bg-volt',
-    status: 'MEDIUM',
+    barClass: 'bg-accent',
+    status: 'Medium',
   },
   {
-    row: 'ROW-C',
-    us1: '52 cm',
-    us2: '55 cm',
+    row: 'Row C',
+    distance: '52 cm',
     fill: '18%',
-    led: 'bg-red-500',
-    status: 'LOW STOCK',
+    barClass: 'bg-negative',
+    status: 'Low',
   },
 ] as const;
 
 const TELEMETRY_READOUTS = [
-  { label: 'DHT11', value: '27.4°C / 62%', tone: 'text-white' },
-  { label: 'MQ2 GAS', value: '142 PPM (SAFE)', tone: 'text-emerald-400' },
-  { label: 'WIFI PORTAL', value: 'CAPTIVE DNS', tone: 'text-volt' },
-  { label: 'BACKEND', value: 'Prisma + SQLite', tone: 'text-white' },
+  { label: 'DHT11', value: '27.4°C / 62%' },
+  { label: 'MQ2', value: '142 ppm' },
+  { label: 'Backend', value: 'Prisma · SQLite' },
 ] as const;
 
 export function SmartRackPreview() {
   return (
-    <div className="h-full flex flex-col justify-between p-4 sm:p-5 bg-telemetry-grid">
-      <div className="flex items-center justify-between border-b border-line pb-2.5">
-        <div className="flex items-center gap-2">
-          <Cpu className="w-4 h-4 text-volt" />
-          <span className="font-mono text-xs font-semibold text-white">
-            ESP32 // SMART RACK TELEMETRY
+    <div className="h-full flex flex-col justify-between p-5 bg-deep">
+      <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <Cpu className="w-4 h-4 text-muted shrink-0" strokeWidth={1.5} />
+          <span className="text-xs font-medium text-primary truncate">
+            ESP32 Smart Rack Telemetry
           </span>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-mono text-[10px]">
-          <Radio className="w-3 h-3 animate-pulse" />
-          MQTT → ndgl.cloud
+        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-secondary shrink-0">
+          <span
+            className="w-2 h-2 rounded-full bg-positive"
+            aria-hidden="true"
+          />
+          ndgl.cloud
         </span>
       </div>
 
-      <div className="grid grid-cols-3 gap-2.5 my-3">
+      <div className="grid grid-cols-3 gap-3 my-4">
         {RACK_ROWS.map((tier) => (
           <div
             key={tier.row}
-            className="rounded-lg bg-canvas/90 border border-line p-2.5 space-y-1.5"
+            className="rounded-lg bg-surface border border-line p-3 space-y-2"
           >
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] text-white font-semibold">
-                {tier.row}
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-medium text-primary">{tier.row}</span>
+              <span className="font-mono tabular-nums text-muted">
+                {tier.fill}
               </span>
-              <span
-                className={`w-2 h-2 rounded-full ${tier.led}`}
-                title={`RGB LED: ${tier.status}`}
-              />
             </div>
-            <div className="w-full bg-surface h-2 rounded-full overflow-hidden">
+            <div className="w-full bg-elevated h-1.5 rounded-full overflow-hidden">
               <div
-                className="bg-volt h-full rounded-full"
+                className={`h-full rounded-full ${tier.barClass}`}
                 style={{ width: tier.fill }}
               />
             </div>
-            <div className="flex justify-between font-mono text-[9px] text-muted">
-              <span>{tier.us1}</span>
-              <span>{tier.us2}</span>
+            <div className="flex items-center justify-between text-xs font-mono tabular-nums text-muted">
+              <span>{tier.distance}</span>
+              <span>{tier.status}</span>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-4 gap-2 pt-2 border-t border-line font-mono text-[10px]">
+      <div className="grid grid-cols-3 gap-3 pt-3 border-t border-line">
         {TELEMETRY_READOUTS.map((item) => (
           <div
             key={item.label}
-            className="bg-canvas border border-line rounded px-2 py-1.5"
+            className="rounded-lg bg-surface border border-line px-3 py-2"
           >
-            <span className="text-muted block text-[9px]">{item.label}</span>
-            <span className={`${item.tone} font-semibold`}>{item.value}</span>
+            <span className="text-xs text-muted block">{item.label}</span>
+            <span className="font-mono tabular-nums text-xs text-primary font-medium mt-0.5 block">
+              {item.value}
+            </span>
           </div>
         ))}
       </div>

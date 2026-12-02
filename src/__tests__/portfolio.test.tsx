@@ -132,8 +132,15 @@ describe('Portfolio UI interactions', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', { name: /Saya Zaky Mubarok Aljauhari/i })
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Membangun aplikasi web, sistem IoT, dan analisis data end-to-end/i,
+      })
     ).toBeInTheDocument();
+
+    expect(
+      screen.getAllByText(/Zaky Mubarok Aljauhari/i).length
+    ).toBeGreaterThan(0);
 
     expect(
       screen.getByText(
@@ -318,7 +325,10 @@ describe('Portfolio UI interactions', () => {
 
     expect(document.documentElement.lang).toBe('en');
     expect(
-      screen.getByRole('heading', { name: /My name is Zaky Mubarok Aljauhari/i })
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Building full-stack web apps, IoT systems, and predictive data pipelines/i,
+      })
     ).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -337,7 +347,10 @@ describe('Portfolio UI interactions', () => {
 
     expect(document.documentElement.lang).toBe('id');
     expect(
-      screen.getByRole('heading', { name: /Saya Zaky Mubarok Aljauhari/i })
+      screen.getByRole('heading', {
+        level: 1,
+        name: /Membangun aplikasi web, sistem IoT, dan analisis data end-to-end/i,
+      })
     ).toBeInTheDocument();
     expect(screen.getByText('Unduh CV')).toBeInTheDocument();
   });
