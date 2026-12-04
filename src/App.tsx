@@ -6,6 +6,7 @@ import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { ServicesTools } from './components/ServicesTools';
+import { TopographicWaveBackground } from './components/TopographicWaveBackground';
 import { LanguageProvider } from './context/LanguageContext';
 import type { ProjectCategory } from './types/portfolio';
 
@@ -14,19 +15,22 @@ export function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-canvas text-primary selection:bg-accent selection:text-canvas">
-        <Navbar />
-        <main>
-          <Hero />
-          <About />
-          <ServicesTools onSelectCategory={setActiveCategory} />
-          <Projects
-            activeCategory={activeCategory}
-            onCategoryChange={setActiveCategory}
-          />
-          <Contact />
-        </main>
-        <Footer />
+      <div className="relative min-h-screen text-primary selection:bg-accent selection:text-canvas">
+        <TopographicWaveBackground />
+        <div className="relative z-10">
+          <Navbar />
+          <main>
+            <Hero />
+            <About />
+            <ServicesTools onSelectCategory={setActiveCategory} />
+            <Projects
+              activeCategory={activeCategory}
+              onCategoryChange={setActiveCategory}
+            />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
       </div>
     </LanguageProvider>
   );

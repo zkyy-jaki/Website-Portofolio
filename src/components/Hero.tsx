@@ -59,7 +59,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-[#0b0e14] py-16 md:py-24 border-b border-line"
+      className="relative overflow-hidden bg-[#0b0e14]/45 py-16 md:py-24 border-b border-line"
     >
       <div
         aria-hidden="true"

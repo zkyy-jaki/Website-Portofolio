@@ -23,14 +23,14 @@ describe('ArchitectureStack3D', () => {
     errorSpy.mockRestore();
   });
 
-  it('renders the matte dark Hero background and 32px dot-matrix overlay', () => {
+  it('renders the translucent matte dark Hero background and 32px dot-matrix overlay', () => {
     const { container } = render(
       <LanguageProvider>
         <Hero />
       </LanguageProvider>
     );
     const section = container.querySelector('section#home');
-    expect(section).toHaveClass('bg-[#0b0e14]');
+    expect(section).toHaveClass('bg-[#0b0e14]/45');
     const dotOverlay = section?.querySelector('[aria-hidden="true"]') as HTMLElement | null;
     expect(dotOverlay).not.toBeNull();
     expect(dotOverlay?.style.backgroundSize).toBe('32px 32px');
